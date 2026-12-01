@@ -1,0 +1,11 @@
+pandas==2.2.3
+plotly==7.1.0
+mcp==1.30.0
+langchain-core==1.8.1
+langchain-mcp-adapters==0.3.2
+langchain-openai==1.8.0
+langgraph==1.2.22
+openai==3.52.0
+streamlit==1.67.0
+tzdata==2026.6
+ipykernel==7.4.0

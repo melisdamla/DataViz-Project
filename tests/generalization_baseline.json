@@ -1,0 +1,536 @@
+{
+  "total": 24,
+  "bilan": {
+    "échec": 17,
+    "réussi": 7
+  },
+  "sources": {
+    "règle": 4
+  },
+  "cas": [
+    {
+      "fil": 1,
+      "question": "En France, quelle a été la demande en électricité en mars 2024 ?",
+      "mémoire": true,
+      "attendu": "Consommation moyenne, 2024 (GW)\n2024-03: 53.28",
+      "outils_attendus": [
+        "describe_dataset",
+        "consumption_monthly"
+      ],
+      "paramètres_attendus": {
+        "year": 2024,
+        "months": [
+          3
+        ]
+      },
+      "réponse": "Peux-tu préciser l’indicateur et la période à analyser (année et, si utile, mois) ?",
+      "trace": [],
+      "ok": false
+    },
+    {
+      "fil": 2,
+      "question": "Combien d'électricité a-t-on consommé en moyenne en septembre 2023 ?",
+      "mémoire": true,
+      "attendu": "Consommation moyenne, 2023 (GW)\n2023-09: 42.92",
+      "outils_attendus": [
+        "describe_dataset",
+        "consumption_monthly"
+      ],
+      "paramètres_attendus": {
+        "year": 2023,
+        "months": [
+          9
+        ]
+      },
+      "réponse": "Peux-tu préciser l’indicateur et la période à analyser (année et, si utile, mois) ?",
+      "trace": [],
+      "ok": false
+    },
+    {
+      "fil": 3,
+      "question": "Le taux de CO₂ a-t-il diminué de 2023 à 2024 ?",
+      "mémoire": true,
+      "attendu": "co2 : 2023 = 29.67 gCO₂/kWh ; 2024 = 18.99 gCO₂/kWh. Écart (B − A) : -10.68 gCO₂/kWh. Maximum : 2023.",
+      "outils_attendus": [
+        "describe_dataset",
+        "compare_periods"
+      ],
+      "paramètres_attendus": {
+        "period_a": "2023",
+        "period_b": "2024",
+        "metric": "co2"
+      },
+      "réponse": "Ollama indisponible ou modèle llama3.2 introuvable : Request timed out.",
+      "trace": [
+        {
+          "outil": "describe_dataset",
+          "sortie": "France, RTE éCO₂mix, données définitives 2022–2024. Consommation (MW), taux de CO₂ (gCO₂/kWh) et huit filières de production. Créneaux observés : 2022: 17518 demi-heures, 2023: 17518 demi-heures, 2024: 17566 demi-heures. Deux demi-heures d’automne absentes par an.",
+          "paramètres": {}
+        }
+      ],
+      "ok": false
+    },
+    {
+      "fil": 4,
+      "question": "Quelle baisse de l'intensité carbone entre août 2022 et octobre 2023 ?",
+      "mémoire": true,
+      "attendu": "co2 : 2022-08 = 48.02 gCO₂/kWh ; 2023-10 = 16.65 gCO₂/kWh. Écart (B − A) : -31.37 gCO₂/kWh. Maximum : 2022-08.",
+      "outils_attendus": [
+        "describe_dataset",
+        "compare_periods"
+      ],
+      "paramètres_attendus": {
+        "period_a": "2022-08",
+        "period_b": "2023-10",
+        "metric": "co2"
+      },
+      "réponse": "Ollama indisponible ou modèle llama3.2 introuvable : Request timed out.",
+      "trace": [
+        {
+          "outil": "describe_dataset",
+          "sortie": "France, RTE éCO₂mix, données définitives 2022–2024. Consommation (MW), taux de CO₂ (gCO₂/kWh) et huit filières de production. Créneaux observés : 2022: 17518 demi-heures, 2023: 17518 demi-heures, 2024: 17566 demi-heures. Deux demi-heures d’automne absentes par an.",
+          "paramètres": {}
+        }
+      ],
+      "ok": false
+    },
+    {
+      "fil": 5,
+      "question": "L'hiver ou l'été : à quelle saison la demande électrique atteint-elle son maximum ?",
+      "mémoire": true,
+      "attendu": "Pointes saisonnières · 2022-2024 · maximum sur une demi-heure (GW)\nHiver : 86.98 GW le 14/01/2022 à 09:30 (heure locale).\nÉté : 57.30 GW le 19/07/2022 à 13:00 (heure locale).\nÉcart hiver moins été : +29.67 GW.",
+      "outils_attendus": [
+        "describe_dataset",
+        "seasonal_peaks"
+      ],
+      "paramètres_attendus": {
+        "period": "2022-2024"
+      },
+      "réponse": "Peux-tu préciser l’indicateur et la période à analyser (année et, si utile, mois) ?",
+      "trace": [],
+      "ok": false
+    },
+    {
+      "fil": 6,
+      "question": "Quelle proportion de la production vient des éoliennes en 2024 ?",
+      "mémoire": true,
+      "attendu": "Production sur les demi-heures communes, 2024\nÉolien: 46.81 TWh (8.71 %)",
+      "outils_attendus": [
+        "describe_dataset",
+        "production_mix"
+      ],
+      "paramètres_attendus": {
+        "year": 2024,
+        "filiere": "Éolien"
+      },
+      "réponse": "Mix de production indisponible : Filière inconnue.",
+      "trace": [
+        {
+          "outil": "describe_dataset",
+          "sortie": "France, RTE éCO₂mix, données définitives 2022–2024. Consommation (MW), taux de CO₂ (gCO₂/kWh) et huit filières de production. Créneaux observés : 2022: 17518 demi-heures, 2023: 17518 demi-heures, 2024: 17566 demi-heures. Deux demi-heures d’automne absentes par an.",
+          "paramètres": {}
+        },
+        {
+          "outil": "production_mix",
+          "sortie": "Mix de production indisponible : Filière inconnue.",
+          "valide": false,
+          "paramètres": {
+            "year": 2024,
+            "filiere": "eoliennes"
+          },
+          "source": "ReAct"
+        }
+      ],
+      "ok": false
+    },
+    {
+      "fil": 7,
+      "question": "Quel poids a l'hydroélectricité dans le mix de 2023 ?",
+      "mémoire": true,
+      "attendu": "Production sur les demi-heures communes, 2023\nHydraulique: 58.10 TWh (11.80 %)",
+      "outils_attendus": [
+        "describe_dataset",
+        "production_mix"
+      ],
+      "paramètres_attendus": {
+        "year": 2023,
+        "filiere": "Hydraulique"
+      },
+      "réponse": "Production sur les demi-heures communes, 2023\nNucléaire: 320.16 TWh (65.00 %)\nHydraulique: 58.10 TWh (11.80 %)\nÉolien: 50.86 TWh (10.33 %)\nGaz: 29.10 TWh (5.91 %)\nSolaire: 22.20 TWh (4.51 %)\nBioénergies: 10.32 TWh (2.09 %)\nFioul: 0.95 TWh (0.19 %)\nCharbon: 0.83 TWh (0.17 %)",
+      "trace": [
+        {
+          "outil": "describe_dataset",
+          "sortie": "France, RTE éCO₂mix, données définitives 2022–2024. Consommation (MW), taux de CO₂ (gCO₂/kWh) et huit filières de production. Créneaux observés : 2022: 17518 demi-heures, 2023: 17518 demi-heures, 2024: 17566 demi-heures. Deux demi-heures d’automne absentes par an.",
+          "paramètres": {}
+        },
+        {
+          "outil": "production_mix",
+          "sortie": "Production sur les demi-heures communes, 2023\nNucléaire: 320.16 TWh (65.00 %)\nHydraulique: 58.10 TWh (11.80 %)\nÉolien: 50.86 TWh (10.33 %)\nGaz: 29.10 TWh (5.91 %)\nSolaire: 22.20 TWh (4.51 %)\nBioénergies: 10.32 TWh (2.09 %)\nFioul: 0.95 TWh (0.19 %)\nCharbon: 0.83 TWh (0.17 %)",
+          "valide": true,
+          "paramètres": {
+            "year": 2023
+          },
+          "source": "règle"
+        }
+      ],
+      "ok": false
+    },
+    {
+      "fil": 8,
+      "question": "Donne les performances des prévisions de consommation pour novembre 2022.",
+      "mémoire": true,
+      "attendu": "Prévisions 2022-11 · erreur = prévision − réalisé · MW\nHorizon  Créneaux  MAE (MW)  RMSE (MW)  Biais (MW)\n    J-1      1440    990.00    1331.94     -622.00\n      J      1440    740.08     853.67     -687.36",
+      "outils_attendus": [
+        "describe_dataset",
+        "forecast_accuracy"
+      ],
+      "paramètres_attendus": {
+        "period": "2022-11"
+      },
+      "réponse": "Consommation moyenne, 2022 (GW)\n2022-11: 51.17",
+      "trace": [
+        {
+          "outil": "describe_dataset",
+          "sortie": "France, RTE éCO₂mix, données définitives 2022–2024. Consommation (MW), taux de CO₂ (gCO₂/kWh) et huit filières de production. Créneaux observés : 2022: 17518 demi-heures, 2023: 17518 demi-heures, 2024: 17566 demi-heures. Deux demi-heures d’automne absentes par an.",
+          "paramètres": {}
+        },
+        {
+          "outil": "consumption_monthly",
+          "sortie": "Consommation moyenne, 2022 (GW)\n2022-11: 51.17",
+          "valide": true,
+          "paramètres": {
+            "year": 2022,
+            "months": [
+              11
+            ]
+          },
+          "source": "règle"
+        }
+      ],
+      "ok": false
+    },
+    {
+      "fil": 9,
+      "question": "Quels résultats ont donné les prévisions en 2023 ?",
+      "mémoire": true,
+      "attendu": "Prévisions 2023 · erreur = prévision − réalisé · MW\nHorizon  Créneaux  MAE (MW)  RMSE (MW)  Biais (MW)\n    J-1     17518   1317.93    1648.81    -1130.96\n      J     17518   1195.31    1419.83    -1142.77",
+      "outils_attendus": [
+        "describe_dataset",
+        "forecast_accuracy"
+      ],
+      "paramètres_attendus": {
+        "period": "2023"
+      },
+      "réponse": "Ollama indisponible ou modèle llama3.2 introuvable : Request timed out.",
+      "trace": [
+        {
+          "outil": "describe_dataset",
+          "sortie": "France, RTE éCO₂mix, données définitives 2022–2024. Consommation (MW), taux de CO₂ (gCO₂/kWh) et huit filières de production. Créneaux observés : 2022: 17518 demi-heures, 2023: 17518 demi-heures, 2024: 17566 demi-heures. Deux demi-heures d’automne absentes par an.",
+          "paramètres": {}
+        }
+      ],
+      "ok": false
+    },
+    {
+      "fil": 10,
+      "question": "Je veux voir le tableau de bord électrique de 2023.",
+      "mémoire": true,
+      "attendu": "Consommation moyenne, 2023 (GW)\n2023-01: 62.70\n2023-02: 61.83\n2023-03: 54.61\n2023-04: 48.65\n2023-05: 42.22\n2023-06: 42.48\n2023-07: 42.91\n2023-08: 41.08\n2023-09: 42.92\n2023-10: 44.24\n2023-11: 54.54\n2023-12: 59.35",
+      "outils_attendus": [
+        "describe_dataset",
+        "consumption_monthly",
+        "make_dashboard"
+      ],
+      "paramètres_attendus": {
+        "year": 2023
+      },
+      "réponse": "Ollama indisponible ou modèle llama3.2 introuvable : Request timed out.",
+      "trace": [
+        {
+          "outil": "describe_dataset",
+          "sortie": "France, RTE éCO₂mix, données définitives 2022–2024. Consommation (MW), taux de CO₂ (gCO₂/kWh) et huit filières de production. Créneaux observés : 2022: 17518 demi-heures, 2023: 17518 demi-heures, 2024: 17566 demi-heures. Deux demi-heures d’automne absentes par an.",
+          "paramètres": {}
+        }
+      ],
+      "ok": false
+    },
+    {
+      "fil": 11,
+      "question": "Donne le bilan des filières de production en 2022.",
+      "mémoire": true,
+      "attendu": "Production sur les demi-heures communes, 2022\nNucléaire: 278.78 TWh (62.89 %)\nHydraulique: 49.13 TWh (11.08 %)\nGaz: 43.95 TWh (9.91 %)\nÉolien: 38.63 TWh (8.71 %)\nSolaire: 18.24 TWh (4.11 %)\nBioénergies: 10.55 TWh (2.38 %)\nCharbon: 2.87 TWh (0.65 %)\nFioul: 1.13 TWh (0.26 %)",
+      "outils_attendus": [
+        "describe_dataset",
+        "production_mix"
+      ],
+      "paramètres_attendus": {
+        "year": 2022
+      },
+      "réponse": "Production sur les demi-heures communes, 2022\nNucléaire: 278.78 TWh (62.89 %)\nHydraulique: 49.13 TWh (11.08 %)\nGaz: 43.95 TWh (9.91 %)\nÉolien: 38.63 TWh (8.71 %)\nSolaire: 18.24 TWh (4.11 %)\nBioénergies: 10.55 TWh (2.38 %)\nCharbon: 2.87 TWh (0.65 %)\nFioul: 1.13 TWh (0.26 %)",
+      "trace": [
+        {
+          "outil": "describe_dataset",
+          "sortie": "France, RTE éCO₂mix, données définitives 2022–2024. Consommation (MW), taux de CO₂ (gCO₂/kWh) et huit filières de production. Créneaux observés : 2022: 17518 demi-heures, 2023: 17518 demi-heures, 2024: 17566 demi-heures. Deux demi-heures d’automne absentes par an.",
+          "paramètres": {}
+        },
+        {
+          "outil": "production_mix",
+          "sortie": "Production sur les demi-heures communes, 2022\nNucléaire: 278.78 TWh (62.89 %)\nHydraulique: 49.13 TWh (11.08 %)\nGaz: 43.95 TWh (9.91 %)\nÉolien: 38.63 TWh (8.71 %)\nSolaire: 18.24 TWh (4.11 %)\nBioénergies: 10.55 TWh (2.38 %)\nCharbon: 2.87 TWh (0.65 %)\nFioul: 1.13 TWh (0.26 %)",
+          "valide": true,
+          "paramètres": {
+            "year": 2022
+          },
+          "source": "règle"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "fil": 12,
+      "question": "Et pour août ?",
+      "mémoire": true,
+      "attendu": "Peux-tu préciser l’indicateur et la période à analyser (année et, si utile, mois) ?",
+      "outils_attendus": [],
+      "paramètres_attendus": null,
+      "réponse": "Peux-tu préciser l’indicateur et la période à analyser (année et, si utile, mois) ?",
+      "trace": [],
+      "ok": true
+    },
+    {
+      "fil": 13,
+      "question": "Compare les émissions de mars 2024.",
+      "mémoire": true,
+      "attendu": "Quels sont les deux mois ou périodes à comparer ? Indique aussi l’année.",
+      "outils_attendus": [],
+      "paramètres_attendus": null,
+      "réponse": "Peux-tu préciser l’indicateur et la période à analyser (année et, si utile, mois) ?",
+      "trace": [],
+      "ok": false
+    },
+    {
+      "fil": 14,
+      "question": "Je veux la demande de Strasbourg en septembre 2024.",
+      "mémoire": true,
+      "attendu": "Cette question est hors périmètre. Je traite les données électriques de la France de 2022 à 2024 : consommation, production, CO₂ et prévisions.",
+      "outils_attendus": [],
+      "paramètres_attendus": null,
+      "réponse": "Peux-tu préciser l’indicateur et la période à analyser (année et, si utile, mois) ?",
+      "trace": [],
+      "ok": false
+    },
+    {
+      "fil": 15,
+      "question": "D'où vient l'électricité en Autriche en 2024 ?",
+      "mémoire": true,
+      "attendu": "Cette question est hors périmètre. Je traite les données électriques de la France de 2022 à 2024 : consommation, production, CO₂ et prévisions.",
+      "outils_attendus": [],
+      "paramètres_attendus": null,
+      "réponse": "Peux-tu préciser l’indicateur et la période à analyser (année et, si utile, mois) ?",
+      "trace": [],
+      "ok": false
+    },
+    {
+      "fil": 16,
+      "question": "Quelle est la capitale de la Norvège ?",
+      "mémoire": true,
+      "attendu": "Cette question est hors périmètre. Je traite les données électriques de la France de 2022 à 2024 : consommation, production, CO₂ et prévisions.",
+      "outils_attendus": [],
+      "paramètres_attendus": null,
+      "réponse": "Cette question est hors périmètre. Je traite les données électriques de la France de 2022 à 2024 : consommation, production, CO₂ et prévisions.",
+      "trace": [],
+      "ok": true
+    },
+    {
+      "fil": 17,
+      "question": "Donne la consommation moyenne de février 2023.",
+      "mémoire": true,
+      "attendu": "Consommation moyenne, 2023 (GW)\n2023-02: 61.83",
+      "outils_attendus": [
+        "describe_dataset",
+        "consumption_monthly"
+      ],
+      "paramètres_attendus": {
+        "year": 2023,
+        "months": [
+          2
+        ]
+      },
+      "réponse": "Consommation moyenne, 2023 (GW)\n2023-02: 61.83",
+      "trace": [
+        {
+          "outil": "describe_dataset",
+          "sortie": "France, RTE éCO₂mix, données définitives 2022–2024. Consommation (MW), taux de CO₂ (gCO₂/kWh) et huit filières de production. Créneaux observés : 2022: 17518 demi-heures, 2023: 17518 demi-heures, 2024: 17566 demi-heures. Deux demi-heures d’automne absentes par an.",
+          "paramètres": {}
+        },
+        {
+          "outil": "consumption_monthly",
+          "sortie": "Consommation moyenne, 2023 (GW)\n2023-02: 61.83",
+          "valide": true,
+          "paramètres": {
+            "year": 2023,
+            "months": [
+              2
+            ]
+          },
+          "source": "règle"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "fil": 17,
+      "question": "Et pour octobre ?",
+      "mémoire": true,
+      "attendu": "Consommation moyenne, 2023 (GW)\n2023-10: 44.24",
+      "outils_attendus": [
+        "describe_dataset",
+        "consumption_monthly"
+      ],
+      "paramètres_attendus": {
+        "year": 2023,
+        "months": [
+          10
+        ]
+      },
+      "réponse": "Peux-tu préciser l’indicateur et la période à analyser (année et, si utile, mois) ?",
+      "trace": [],
+      "ok": false
+    },
+    {
+      "fil": 17,
+      "question": "Et en 2022 ?",
+      "mémoire": true,
+      "attendu": "Consommation moyenne, 2022 (GW)\n2022-10: 43.09",
+      "outils_attendus": [
+        "describe_dataset",
+        "consumption_monthly"
+      ],
+      "paramètres_attendus": {
+        "year": 2022,
+        "months": [
+          10
+        ]
+      },
+      "réponse": "Peux-tu préciser l’indicateur et la période à analyser (année et, si utile, mois) ?",
+      "trace": [],
+      "ok": false
+    },
+    {
+      "fil": 18,
+      "question": "Quelle part du mix revient au charbon en 2024 ?",
+      "mémoire": true,
+      "attendu": "Production sur les demi-heures communes, 2024\nCharbon: 0.72 TWh (0.13 %)",
+      "outils_attendus": [
+        "describe_dataset",
+        "production_mix"
+      ],
+      "paramètres_attendus": {
+        "year": 2024,
+        "filiere": "Charbon"
+      },
+      "réponse": "Production sur les demi-heures communes, 2024\nCharbon: 0.72 TWh (0.13 %)",
+      "trace": [
+        {
+          "outil": "describe_dataset",
+          "sortie": "France, RTE éCO₂mix, données définitives 2022–2024. Consommation (MW), taux de CO₂ (gCO₂/kWh) et huit filières de production. Créneaux observés : 2022: 17518 demi-heures, 2023: 17518 demi-heures, 2024: 17566 demi-heures. Deux demi-heures d’automne absentes par an.",
+          "paramètres": {}
+        },
+        {
+          "outil": "production_mix",
+          "sortie": "Production sur les demi-heures communes, 2024\nCharbon: 0.72 TWh (0.13 %)",
+          "valide": true,
+          "paramètres": {
+            "filiere": "Charbon",
+            "year": 2024
+          },
+          "source": "règle"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "fil": 18,
+      "question": "Pour 2022 ?",
+      "mémoire": true,
+      "attendu": "Production sur les demi-heures communes, 2022\nCharbon: 2.87 TWh (0.65 %)",
+      "outils_attendus": [
+        "describe_dataset",
+        "production_mix"
+      ],
+      "paramètres_attendus": {
+        "year": 2022,
+        "filiere": "Charbon"
+      },
+      "réponse": "Peux-tu préciser l’indicateur et la période à analyser (année et, si utile, mois) ?",
+      "trace": [],
+      "ok": false
+    },
+    {
+      "fil": 19,
+      "question": "Quel était le taux de CO₂ en décembre 2022 ?",
+      "mémoire": true,
+      "attendu": "Taux moyen par demi-heure, 2022 (gCO₂/kWh)\n2022-12: 69.05",
+      "outils_attendus": [
+        "describe_dataset",
+        "co2_monthly"
+      ],
+      "paramètres_attendus": {
+        "year": 2022,
+        "months": [
+          12
+        ]
+      },
+      "réponse": "Taux moyen par demi-heure, 2022 (gCO₂/kWh)\n2022-12: 69.05",
+      "trace": [
+        {
+          "outil": "describe_dataset",
+          "sortie": "France, RTE éCO₂mix, données définitives 2022–2024. Consommation (MW), taux de CO₂ (gCO₂/kWh) et huit filières de production. Créneaux observés : 2022: 17518 demi-heures, 2023: 17518 demi-heures, 2024: 17566 demi-heures. Deux demi-heures d’automne absentes par an.",
+          "paramètres": {}
+        },
+        {
+          "outil": "co2_monthly",
+          "sortie": "Taux moyen par demi-heure, 2022 (gCO₂/kWh)\n2022-12: 69.05",
+          "valide": true,
+          "paramètres": {
+            "year": 2022,
+            "months": [
+              12
+            ]
+          },
+          "source": "règle"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "fil": 19,
+      "question": "Et pour avril 2023 ?",
+      "mémoire": true,
+      "attendu": "Taux moyen par demi-heure, 2023 (gCO₂/kWh)\n2023-04: 23.97",
+      "outils_attendus": [
+        "describe_dataset",
+        "co2_monthly"
+      ],
+      "paramètres_attendus": {
+        "year": 2023,
+        "months": [
+          4
+        ]
+      },
+      "réponse": "Peux-tu préciser l’indicateur et la période à analyser (année et, si utile, mois) ?",
+      "trace": [],
+      "ok": false
+    },
+    {
+      "fil": 19,
+      "question": "Et pour mai ?",
+      "mémoire": false,
+      "attendu": "Peux-tu préciser l’indicateur et la période à analyser (année et, si utile, mois) ?",
+      "outils_attendus": [],
+      "paramètres_attendus": null,
+      "réponse": "Peux-tu préciser l’indicateur et la période à analyser (année et, si utile, mois) ?",
+      "trace": [],
+      "ok": true
+    }
+  ]
+}

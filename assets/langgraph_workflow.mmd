@@ -1,0 +1,26 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	guard_input(guard_input)
+	analyse(analyse)
+	visualisation(visualisation)
+	refus(refus)
+	clarification(clarification)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> guard_input;
+	analyse -. &nbsp;False&nbsp; .-> __end__;
+	analyse -. &nbsp;True&nbsp; .-> visualisation;
+	guard_input -. &nbsp;périmètre&nbsp; .-> analyse;
+	guard_input -. &nbsp;ambiguë&nbsp; .-> clarification;
+	guard_input -. &nbsp;hors_périmètre&nbsp; .-> refus;
+	guard_input -.-> visualisation;
+	clarification --> __end__;
+	refus --> __end__;
+	visualisation --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
